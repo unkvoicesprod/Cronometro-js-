@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+<title>
+	ola 
+</title>
+
+<style>
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+background:rgba(194, 23, 108, 0.533);
+font-family: HelveticaNeue-Light;
+width: 100vw;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.wrapper {
+  position: absolute;
+  top: 0;
+display: block;
+width: 400px;
+height: 400px;
+margin: 10px auto;
+color:#000000;
+text-align:center;
+font-size: 2rem;
+}
+
+h1, h2, h3 {
+  font-family: Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+text-shadow: 1px 0 3px #ff4ff433;
+  font-weight: 500;
+  font-size: 1em;
+  text-transform: uppercase;
+}
+h1, .color{
+  color: #fff;
+  text-shadow: 4px 0 4px #000 ;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+#timer{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+   width: 100%;
+   height: 100px;
+  font-family: monospace;
+  background-color: #000;
+  border-radius: 21px;
+  color: #fff;
+  font-size:100%;
+  text-align: center;
+  margin: 40px auto; 
+  word-spacing: -25px;
+}
+button{
+  display: inline-flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+background:#44fd;
+color:white;
+border: solid 1px white;
+text-decoration:none;
+cursor:pointer;
+font-size:1;
+padding:18px 10px;
+width:80px;
+margin: 5px; 
+ outline: none;
+ border-radius: 15px;
+ 
+  &:hover{
+  transition: .5s ;
+	background:#974141;
+	border: solid 1px white;
+	color:#fff;
+	}
+
+  &:active{
+background:#310303;
+	border: solid 1px white;
+	color:#fff;
+  width:188px;
+
+  }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="wrapper">
+<h1>Cronometro</h1>
+<h2>Vanilla JavaScript <span class="color"> &copy;softsafe</span></h2>
+
+<p id="timer">
+  <span id="hours">00</span>:
+  <span id="minute">00</span>:
+  <span id="seconds">00</span>:
+  <span id="tens">00</span>
+</p>
+
+<button id="button-start">Iniciar</button>
+<button id="button-stop">Parar</button>
+<button id="button-reset">Reset</button>
+</div> 
+
+<script defer >
+
+window.onload = function () {
+
+  var minute = ''; 
+  var seconds = ''; 
+  var tens = ''; 
+  var appendMinute = document.getElementById("minute")
+  var appendTens = document.getElementById("tens")
+  var appendSeconds = document.getElementById("seconds")
+  var buttonStart = document.getElementById('button-start');
+  var buttonStop = document.getElementById('button-stop');
+  var buttonReset = document.getElementById('button-reset');
+  var Interval ;
+
+
+  // START_BTN
+  buttonStart.onclick = function() {
+    
+    clearInterval(Interval);
+     Interval = setInterval(startTimer, 10);
+  }
+  
+  // STOP_BTN
+    buttonStop.onclick = function() {
+       clearInterval(Interval);
+  }
+  
+  // RESET_BTN
+  buttonReset.onclick = function() {
+     clearInterval(Interval);
+    tens = "00";
+  	seconds = "00";
+    appendTens.innerHTML = tens;
+  	appendSeconds.innerHTML = seconds;
+  }
+  
+   
+  // STARTTIMER
+  function startTimer () {
+    tens++; 
+    
+    if(tens <= 9){
+      appendTens.innerHTML = "0" + tens;
+    }
+    
+    if (tens > 9){
+      appendTens.innerHTML = tens;
+      
+    } 
+    if (tens > 99) {
+      console.log("seconds");
+      seconds++;
+      appendSeconds.innerHTML = "0" + seconds;
+      tens = 0;
+      appendTens.innerHTML = "0";
+    }
+    // MINUTES
+    if (seconds >= 60){
+      console.log("minute")
+      minute++
+      appendMinute.innerHTML = "0" + minute;
+      seconds = 0
+      appendSeconds.innerHTML = "0" + 0;
+    }
+
+  
+  }
+  
+
+
+}
+
+
+
+
+
+</script>
+
+</body>
+
+</html>
